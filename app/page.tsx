@@ -28,6 +28,10 @@ export default function HomePage() {
       <div className="page-container">
         <SketchDivider />
       </div>
+      <ActivitySection />
+      <div className="page-container">
+        <SketchDivider />
+      </div>
       <StackSection />
       <div className="page-container">
         <SketchDivider />
@@ -36,10 +40,7 @@ export default function HomePage() {
       <div className="page-container">
         <SketchDivider />
       </div>
-      <ActivitySection />
-      <div className="page-container">
-        <SketchDivider />
-      </div>
+
       <ContactSection />
       <ScrollToTopButton />
     </>
