@@ -52,6 +52,7 @@ export function useDismissible<T extends HTMLElement = HTMLElement>({
       if (ref) {
         document.removeEventListener('pointerdown', handlePointerDown);
       }
+      
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [enabled, ref]);
