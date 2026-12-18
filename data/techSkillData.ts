@@ -30,10 +30,17 @@ export const techSkills: TechSkill[] = [
     brandColor: '#ff2d20',
   },
   {
-    id: 'express',
-    name: 'Node.js / Express',
+    id: 'node',
+    name: 'Node.js',
     category: 'Backend',
     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
+    brandColor: '#5fa04e',
+  },
+  {
+    id: 'express',
+    name: 'Express',
+    category: 'Backend',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg',
     brandColor: '#5fa04e',
   },
   {
@@ -173,11 +180,4 @@ export function getTechSkills(techIds: string[]): TechSkill[] {
     .filter((skill): skill is TechSkill => skill !== undefined);
 }
 
-export const techCategories: TechCategory[] = [
-  'Backend',
-  'Frontend',
-  'Data',
-  'Cloud & DevOps',
-  'Tools',
-  'Hardware',
-];
+export const techCategories: TechCategory[] = ['Backend', 'Frontend', 'Data', 'Cloud & DevOps', 'Tools', 'Hardware'];

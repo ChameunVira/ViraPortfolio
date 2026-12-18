@@ -107,7 +107,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </section>
 
         <aside aria-labelledby="built-with-title" className="self-start">
-          <div className="border border-ink bg-card p-6">
+          <div className="bg-card p-6">
             <h2 id="built-with-title" className="font-hand text-hand-heading text-ink">
               Built with
             </h2>
