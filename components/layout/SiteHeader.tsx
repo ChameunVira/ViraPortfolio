@@ -13,6 +13,7 @@ import { ThemeToggle } from '@/components/theme/ThemeToggle';
 
 import HEADER_LOGO_LIGHT from '@/public/images/header_logo.svg';
 import HEADER_LOGO_DARK from '@/public/images/header_logo_dark.svg';
+import { CommandPalette } from './CommandPalette';
 
 interface NavLinkProps {
   link: NavigationLink;
@@ -100,7 +101,7 @@ export function SiteHeader() {
             priority
             className={`${LOGO_CLASS_NAME} hidden dark:block`}
           />
-        </Link> 
+        </Link>
 
         {/* Desktop navigation */}
         <nav aria-label="Primary" className="hidden md:block">
@@ -115,6 +116,7 @@ export function SiteHeader() {
 
         {/* action button  */}
         <div className="flex items-center gap-3">
+          <CommandPalette />
           <ThemeToggle />
           {/* Call to action */}
           <Link

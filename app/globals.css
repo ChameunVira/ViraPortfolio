@@ -39,6 +39,12 @@
   background-size: var(--grid-size) var(--grid-size);
 }
 
+@utility sticky-note {
+  background: var(--sticky);
+  color: var(--sticky-ink);
+  box-shadow: 3px 5px 10px rgb(0 0 0 / 0.25);
+}
+
 /* @utility text-body {
   @apply text-[18px];
 }

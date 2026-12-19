@@ -6,6 +6,7 @@ import { cn } from '@/lib/cn';
 import { Motion, StaggerMotion, StaggerItem } from '@/components/ui/Motion';
 import { experienceItems } from '@/data/experienceData';
 import { a } from 'framer-motion/client';
+import { SectionHeading } from '../ui/SectionHeading';
 
 export function JourneySection() {
   const [expandedIds, setExpandedIds] = useState<string[]>([]);
@@ -19,11 +20,7 @@ export function JourneySection() {
   return (
     <section id="journey" aria-labelledby="journey-title" className="page-container py-24">
       <Motion>
-        <div className="mb-8">
-          <h2 id="journey-title" className="font-hand text-4xl font-bold leading-none text-ink sm:text-5xl">
-            My journey
-          </h2>
-        </div>
+        <SectionHeading id="journey-title" title="My journey" />
       </Motion>
 
       <StaggerMotion
