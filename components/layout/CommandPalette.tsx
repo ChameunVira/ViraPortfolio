@@ -16,7 +16,6 @@ interface Command {
   id: string;
   label: string;
   group: CommandGroup;
-  /** Return a message to show it briefly before the palette closes. */
   run: () => string | void;
 }
 
@@ -125,7 +124,6 @@ export function CommandPalette() {
     [closePalette],
   );
 
-  // Ctrl/Cmd + K toggles the palette from anywhere.
   useEffect(() => {
     setShortcutLabel(/Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘K' : 'Ctrl K');
 
@@ -172,20 +170,26 @@ export function CommandPalette() {
 
   return (
     <>
-      <button
-        ref={triggerRef}
-        type="button"
-        onClick={() => setIsOpen(true)}
-        aria-label="Open command palette"
-        aria-haspopup="dialog"
-        className="inline-flex cursor-pointer shadow items-center gap-2 bg-card px-4 py-2 font-mono text-sm text-ink-soft transition-colors hover:border-ink hover:text-ink"
-      >
-        <Search className="h-4 w-4" aria-hidden="true" />
-        <span className="hidden sm:inline">Jump to…</span>
-        <kbd className="hidden border border-ink/30 bg-paper px-1.5 text-xs md:inline">{shortcutLabel}</kbd>
-      </button>
+      <div className="relative h-9 w-9">
+        <button
+          ref={triggerRef}
+          type="button"
+          onClick={() => setIsOpen(true)}
+          aria-label="Open command palette"
+          aria-haspopup="dialog"
+          className="group absolute right-0 top-0 z-10 inline-flex h-9 cursor-pointer items-center justify-center rounded-full bg-paper text-ink transition-colors hover:bg-ink/5 hover:px-3 hover:py-1.5 focus-visible:outline-pen"
+        >
+          <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
 
-      {/* Portal: the sticky header uses backdrop-blur, which would trap a fixed child inside it. */}
+          <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-[max-width,opacity] duration-300 ease-out group-hover:max-w-44 group-hover:opacity-100 group-focus-visible:max-w-44 group-focus-visible:opacity-100">
+            <span className="flex items-center gap-2 pl-2">
+              Jump to…
+              <kbd className="border border-ink/30 bg-paper px-1.5 text-xs">{shortcutLabel}</kbd>
+            </span>
+          </span>
+        </button>
+      </div>
+
       {isOpen &&
         createPortal(
           <div
