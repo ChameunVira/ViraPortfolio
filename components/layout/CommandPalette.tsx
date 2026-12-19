@@ -177,7 +177,7 @@ export function CommandPalette() {
           onClick={() => setIsOpen(true)}
           aria-label="Open command palette"
           aria-haspopup="dialog"
-          className="group absolute right-0 top-0 z-10 inline-flex h-9 cursor-pointer items-center justify-center rounded-full bg-paper text-ink transition-colors hover:bg-ink/5 hover:px-3 hover:py-1.5 focus-visible:outline-pen"
+          className="group absolute right-0 top-0 z-10 px-3 inline-flex h-9 cursor-pointer items-center justify-center rounded-full bg-paper text-ink transition-colors hover:bg-ink/5 hover:px-3 hover:py-1.5 focus-visible:outline-pen"
         >
           <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
 
