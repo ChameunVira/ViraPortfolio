@@ -230,9 +230,7 @@ export async function ActivitySection() {
 
   return (
     <section id="activity" aria-labelledby="activity-title" className="page-container py-24">
-      <Motion>
-        <SectionHeading id="activity-title" title="Activity" note="// one square per day" />
-      </Motion>
+      <SectionHeading id="activity-title" title="Activity" note="// one square per day" />
 
       {days.length > 0 && (
         <Motion delay={0.05}>
