@@ -5,7 +5,6 @@ import { ChevronDown, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { Motion, StaggerMotion, StaggerItem } from '@/components/ui/Motion';
 import { experienceItems } from '@/data/experienceData';
-import { a } from 'framer-motion/client';
 import { SectionHeading } from '../ui/SectionHeading';
 
 export function JourneySection() {
