@@ -69,6 +69,20 @@ export const techSkills: TechSkill[] = [
 
   // Frontend
   {
+    id: 'html',
+    name: 'HTML',
+    category: 'Frontend',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg',
+    brandColor: '#e34f26',
+  },
+  {
+    id: 'dart',
+    name: 'Dart',
+    category: 'Frontend',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg',
+    brandColor: '#0175c2',
+  },
+  {
     id: 'typescript',
     name: 'TypeScript',
     category: 'Frontend',
