@@ -230,10 +230,12 @@ export async function ActivitySection() {
 
   return (
     <section id="activity" aria-labelledby="activity-title" className="page-container py-24">
-      <SectionHeading id="activity-title" title="Activity" note="// one square per day" />
+      <Motion>
+        <SectionHeading id="activity-title" title="Activity" note="// one square per day" />
+      </Motion>
 
-      {days.length > 0 && (
-        <Motion delay={0.05}>
+      <Motion delay={0.05}>
+        {days.length > 0 && (
           <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {kpis.map((kpi) => (
               <div key={kpi.label} className="border border-ink/15 bg-card px-4 py-3">
@@ -242,11 +244,9 @@ export async function ActivitySection() {
               </div>
             ))}
           </div>
-        </Motion>
-      )}
+        )}
 
-      {days.length > 0 && (
-        <Motion delay={0.1}>
+        {days.length > 0 && (
           <ActivityHeatmap
             weeks={weeks}
             monthLabels={monthLabels}
@@ -254,8 +254,8 @@ export async function ActivitySection() {
             dateRange={dateRange}
             peakDay={stats.peakDay}
           />
-        </Motion>
-      )}
+        )}
+      </Motion>
 
       {(languages.length > 0 || recentRepos.length > 0) && (
         <Motion delay={0.15}>
