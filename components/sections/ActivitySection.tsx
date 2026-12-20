@@ -235,7 +235,7 @@ export async function ActivitySection() {
       </Motion>
 
       <Motion delay={0.05}>
-        {days.length > 0 && (
+        {/* {days.length > 0 && (
           <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {kpis.map((kpi) => (
               <div key={kpi.label} className="border border-ink/15 bg-card px-4 py-3">
@@ -244,7 +244,7 @@ export async function ActivitySection() {
               </div>
             ))}
           </div>
-        )}
+        )} */}
 
         {days.length > 0 && (
           <ActivityHeatmap
