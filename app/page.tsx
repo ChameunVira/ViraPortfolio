@@ -8,6 +8,13 @@ import { BlogSection } from '@/components/sections/BlogSection';
 import { SketchDivider } from '@/components/ui/SketchDivider';
 import { ScrollToTopButton } from '@/components/ui/ScrollToTopButton';
 import { ActivitySection } from '@/components/sections/ActivitySection';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+};
 
 export default function HomePage() {
   return (

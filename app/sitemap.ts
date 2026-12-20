@@ -1,19 +1,37 @@
-import { projects } from '@/data/projectData';
 import type { MetadataRoute } from 'next';
+import { projects } from '@/data/projectData';
 
 const BASE_URL = 'https://chamreunvira.me';
+const LAST_MODIFIED = new Date('2026-12-20');
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [
-    { path: '', priority: 1 },
-    { path: '/about', priority: 0.8 },
-    ...projects.map((project) => ({ path: `/projects/${project.index}`, priority: 0.7 })),
+  const staticRoutes: MetadataRoute.Sitemap = [
+    {
+      url: BASE_URL,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: 'monthly',
+      priority: 1,
+    },
+    {
+      url: `${BASE_URL}/about`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/projects`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
   ];
 
-  return routes.map(({ path, priority }) => ({
-    url: `${BASE_URL}${path}`,
-    lastModified: new Date(),
+  const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
+    url: `${BASE_URL}/projects/${project.index}`,
+    lastModified: LAST_MODIFIED,
     changeFrequency: 'monthly',
-    priority,
+    priority: 0.7,
   }));
+
+  return [...staticRoutes, ...projectRoutes];
 }
