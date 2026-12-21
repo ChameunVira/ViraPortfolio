@@ -266,7 +266,7 @@ export async function ActivitySection() {
                   Primary repo languages
                 </div>
 
-                <div className="flex h-2 w-full overflow-hidden border border-ink/15 bg-ink/[0.04]">
+                <div className="flex h-2 w-full overflow-hidden border border-ink/15 bg-ink/4">
                   {languages.map((item, idx) => {
                     const skill = resolveSkillForLanguage(item.language);
                     const fallbackClass = FALLBACK_BAR_CLASSES[idx % FALLBACK_BAR_CLASSES.length];
