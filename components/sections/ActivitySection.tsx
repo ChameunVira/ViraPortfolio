@@ -262,7 +262,7 @@ export async function ActivitySection() {
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             {languages.length > 0 && (
               <div className="border border-ink/15 bg-card p-4">
-                <div className="mb-3 font-mono text-[11px] uppercase tracking-wider text-ink-soft">
+                <div className="mb-3 ont-mono text-mono-tag text-ink-soft uppercase tracking-wider">
                   Primary repo languages
                 </div>
 
@@ -302,7 +302,7 @@ export async function ActivitySection() {
 
             {recentRepos.length > 0 && (
               <div className="border border-ink/15 bg-card p-4">
-                <div className="mb-3 font-mono text-[11px] uppercase tracking-wider text-ink-soft">
+                <div className="mb-3 ont-mono text-mono-tag text-ink-soft uppercase tracking-wider">
                   Recently pushed repos
                 </div>
                 <ul className="divide-y divide-ink/15 font-mono text-xs">

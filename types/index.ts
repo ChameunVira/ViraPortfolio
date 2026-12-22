@@ -1,3 +1,4 @@
+import { LucideIcon } from 'lucide-react';
 import { ComponentType, SVGProps } from 'react';
 
 export type WireframeVariant = 'journal' | 'storefront' | 'checkout' | 'dashboard' | 'feed' | 'mobile';
@@ -36,6 +37,7 @@ export interface Project {
 
 export interface ExperienceItem {
   id: string;
+  icon: LucideIcon;
   category: ExperienceCategory;
   period: string;
   title: string;
@@ -48,7 +50,7 @@ export interface ExperienceItem {
 export interface ProjectFilter {
   id: string;
   label: string;
-  icon?: string
+  icon?: string;
 }
 
 export type BlogTag = 'dev' | 'backend' | 'frontend' | 'career' | 'tools' | 'thoughts' | 'tutorial';
@@ -59,8 +61,8 @@ export interface BlogPost {
   title: string;
   cover: string;
   coverAlt: string;
-  date: string; // ISO date string e.g. "2026-10-15"
-  readingTime: number; // minutes
+  date: string;
+  readingTime: number;
   tags: BlogTag[];
   excerpt: string;
   body: BlogSection[];
@@ -69,8 +71,8 @@ export interface BlogPost {
 export interface BlogSection {
   type: 'paragraph' | 'heading' | 'list' | 'code' | 'quote';
   content: string;
-  items?: string[]; // for type === 'list'
-  language?: string; // for type === 'code'
+  items?: string[];
+  language?: string;
 }
 
 type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;

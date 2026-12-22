@@ -1,8 +1,10 @@
 import { ExperienceItem } from '@/types';
+import { Briefcase, Building2, GraduationCap, Hammer } from 'lucide-react';
 
 export const experienceItems: ExperienceItem[] = [
   {
     id: 'personal-projects',
+    icon: Hammer,
     category: 'CAREER',
     period: '2024 — Present',
     title: 'Full-Stack & Backend Developer',
@@ -18,6 +20,7 @@ export const experienceItems: ExperienceItem[] = [
   },
   {
     id: 'journal-teaching-assistant',
+    icon: Building2,
     category: 'CAREER',
     period: 'Mar 2026 — Present',
     title: 'Teaching Assistant & Journal Developer',
@@ -31,6 +34,7 @@ export const experienceItems: ExperienceItem[] = [
   },
   {
     id: 'rupp-computer-science',
+    icon: GraduationCap,
     category: 'EDUCATION',
     period: 'Jan 2024 — Present',
     title: 'Bachelor of Computer Science',
@@ -45,6 +49,7 @@ export const experienceItems: ExperienceItem[] = [
   },
   {
     id: 'instinct-frontend-course',
+    icon: GraduationCap,
     category: 'EDUCATION',
     period: '2024 — 2025',
     title: 'Professional Front-End Development',
