@@ -21,7 +21,7 @@ export function BlogCard({ post }: BlogCardProps) {
           <Link
             href={`/blog/${post.slug}`}
             scroll={true}
-            className="inline-flex shrink-0 items-center gap-1.5 border border-ink bg-ink px-3 py-1.5 font-mono text-mono-tag text-paper shadow-sm transition-transform hover:-translate-y-0.5"
+            // className="inline-flex shrink-0 items-center gap-1.5 border border-ink bg-ink px-3 py-1.5 font-mono text-mono-tag text-paper shadow-sm transition-transform hover:-translate-y-0.5"
           >
             <div className="relative aspect-video overflow-hidden bg-paper shadow-sm">
               <Image

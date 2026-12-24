@@ -14,9 +14,10 @@ export function NextUpLink({ href, title, ariaLabel, className }: NextUpLinkProp
     <nav aria-label={ariaLabel} className={cn('border-t border-ink pt-6', className)}>
       <Link
         href={href}
-        className="flex items-center font-hand text-3xl text-ink underline-offset-4 hover:underline"
+        className="group flex items-center font-hand text-3xl text-ink underline-offset-4 hover:underline"
       >
-        next up: {title} <ChevronRight />
+        next up: {title}{' '}
+        <ChevronRight size={24} className="group-hover:translate-x-2 transition-transform duration-300" />
       </Link>
     </nav>
   );

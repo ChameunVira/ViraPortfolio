@@ -71,6 +71,11 @@ export const blogPosts: BlogPost[] = [
         content:
           'I believe being a good developer is not about being loyal to one programming language or framework. It is about understanding problems, adapting to different environments, and continuously improving. My goal is to become a stronger software engineer, one project at a time.',
       },
+      {
+        type: 'quote',
+        content:
+          'ព្រោះពូៗនៅស្រុកខ្មែរគាត់នៅប្រើប្រាស់ Laravel framework ធម្មតាទេ xD! ហើយវាក៏មិនមែនជា​ language ដែលហួសដឺឡេដូចគេថាដែរ។',
+      },
     ],
   },
   {

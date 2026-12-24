@@ -39,7 +39,7 @@ export function CommandPalette() {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const [feedback, setFeedback] = useState('');
-  const [shortcutLabel, setShortcutLabel] = useState('Ctrl K');
+  const [shortcutLabel, setShortcutLabel] = useState('Ctrl');
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -127,7 +127,7 @@ export function CommandPalette() {
   }, []);
 
   useEffect(() => {
-    setShortcutLabel(/Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘K' : 'Ctrl K');
+    setShortcutLabel(/Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘' : 'Ctrl');
 
     const handleShortcut = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
@@ -186,7 +186,11 @@ export function CommandPalette() {
           <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-[max-width,opacity] duration-300 ease-out group-hover:max-w-44 group-hover:opacity-100 group-focus-visible:max-w-44 group-focus-visible:opacity-100">
             <span className="flex items-center gap-2 pl-2">
               Jump to…
-              <kbd className="border border-ink/30 bg-paper px-1.5 text-xs">{shortcutLabel}</kbd>
+              {/* <kbd className="border border-ink/30 bg-paper px-1.5 text-xs">{shortcutLabel}</kbd> */}
+              <div className="inline-flex text-sm gap-1 *:bg-paper *:py-0.5 *:px-1 *:rounded">
+                <kbd>{shortcutLabel}</kbd>
+                <kbd>K</kbd>
+              </div>
             </span>
           </span>
         </button>

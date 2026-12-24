@@ -56,7 +56,7 @@ export function BlogBody({ sections }: BlogBodyProps) {
             return (
               <blockquote
                 key={i}
-                className="relative border-l-4 border-pen bg-card pl-5 pr-4 py-4 font-hand text-hand-note text-ink shadow-crisp-sm"
+                className="relative border-l-4 border-pen bg-card pl-5 pr-4 py-4 font-hand text-hand-note text-ink"
               >
                 <span className="absolute -top-3 -left-1 font-hand text-5xl text-pen/30 select-none" aria-hidden="true">
                   "

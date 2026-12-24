@@ -21,17 +21,17 @@ export default function HomePage() {
     <>
       <Hero />
       <SectionDivider />
-      <ActivitySection />
-      <SectionDivider />
       <ProjectsSection />
       <SectionDivider />
       <ProfessionalSection />
       <SectionDivider />
-      <JourneySection />
-      <SectionDivider />
       <StackSection />
       <SectionDivider />
+      <JourneySection />
+      <SectionDivider />
       <BlogSection />
+      <SectionDivider />
+      <ActivitySection />
       <SectionDivider />
       <ContactSection />
       <ScrollToTopButton />

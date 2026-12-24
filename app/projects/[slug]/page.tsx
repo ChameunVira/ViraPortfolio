@@ -10,6 +10,7 @@ import { TechChip } from '@/components/ui/TechChip';
 import { formatProjectTag } from '@/lib/format';
 import { getProjectBySlug, projects } from '@/data/projectData';
 import { getTechSkills } from '@/data/techSkillData';
+import { ArrowRight } from 'lucide-react';
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -48,7 +49,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <header className="mt-8 flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="font-mono text-mono-tag text-ink-soft">{formatProjectTag(project.index, projects.length)}</p>
-          <h1 className="mt-2 font-sans text-title text-ink">{project.title}</h1>
+          <h1 className="mt-2 font-hand text-title text-ink">{project.title}</h1>
           <p className="mt-2 max-w-136 font-sans text-body text-ink-soft">{project.tagline}</p>
         </div>
         {project.liveUrl ? (
@@ -56,9 +57,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-ink bg-ink px-6 py-3 font-mono text-mono-tag text-paper transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+            className="group inline-flex items-center gap-2 border border-ink bg-ink px-6 py-3 font-mono text-mono-tag text-paper transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
           >
-            Live →
+            Live <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform duration-300" />
           </a>
         ) : null}
       </header>
@@ -101,11 +102,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </section>
 
         <aside aria-labelledby="built-with-title" className="self-start">
-          <div className="bg-card p-6">
-            <h2 id="built-with-title" className="font-hand text-hand-heading text-ink">
+          <div className="bg-card p-4">
+            <h2 id="built-with-title" className="font-hand text-hand-note text-ink">
               Built with
             </h2>
-            <ul className="mt-5 flex flex-wrap gap-2">
+            <ul className="mt-4 flex flex-wrap gap-2">
               {techStack.map((tech) => (
                 <TechChip key={tech.id} tech={tech} />
               ))}

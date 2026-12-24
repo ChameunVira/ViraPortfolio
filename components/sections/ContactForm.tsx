@@ -95,7 +95,7 @@ export function ContactForm() {
                 aria-pressed={isActive}
                 onClick={() => setSelectedTopic(topic)}
                 className={cn(
-                  'cursor-pointer border px-2.5 py-1 font-mono text-mono-tag transition-colors',
+                  'cursor-pointer border px-2.5 py-1 font-mono text-[0.8rem] transition-colors',
                   isActive
                     ? 'border-ink bg-ink text-paper'
                     : 'border-ink/40 bg-paper text-ink-soft hover:border-ink hover:text-ink',

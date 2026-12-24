@@ -28,11 +28,7 @@ export function ContactSection() {
         <StaggerMotion className="grid gap-4 sm:grid-cols-2" staggerDelay={0.08}>
           {contactChannels.map((channel) => (
             <StaggerItem key={channel.id}>
-              <ContactChannelCard
-                channel={channel}
-                isCopied={copiedId === channel.id}
-                onCopy={handleCopy}
-              />
+              <ContactChannelCard channel={channel} isCopied={copiedId === channel.id} onCopy={handleCopy} />
             </StaggerItem>
           ))}
         </StaggerMotion>

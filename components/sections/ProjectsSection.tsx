@@ -54,7 +54,7 @@ export function ProjectsSection() {
   }
 
   return (
-    <Section id="projects" title="Projects" note="// stuff i actually built">
+    <Section id="projects" title="Projects">
       {/* Filter Dropdown */}
       <Motion delay={0.1} className="relative z-20">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-dashed border-ink/20 pb-4">

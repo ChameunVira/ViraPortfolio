@@ -89,7 +89,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       addressCountry: 'KH',
     },
     sameAs: [`https://t.me/${telegramHandle}`, profile.githubUrl, profile.linkedInUrl].filter(Boolean),
-    knowsAbout: profile.desk,
+    // knowsAbout: profile.desk,
   };
 
   const websiteSchema = {

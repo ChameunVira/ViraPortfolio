@@ -3,7 +3,7 @@ import { Section } from '@/components/ui/Section';
 import { TechIcon } from '@/components/ui/TechIcon';
 import { ActivityHeatmap } from '@/components/sections/ActivityHeatmap';
 import { profile } from '@/data/profileData';
-import { resolveSkillForLanguage } from '@/lib/github-skills';
+import { resolveSkillForLanguage } from '@/lib/githubSkills';
 import {
   computeActivityStats,
   computeLanguageShares,
@@ -12,7 +12,7 @@ import {
   formatDateRange,
   getMonthLabels,
   groupDaysIntoWeeks,
-} from '@/lib/github-activity';
+} from '@/lib/githubActivity';
 
 const FALLBACK_BAR_CLASSES = ['bg-pen', 'bg-ink/65', 'bg-ink/35'] as const;
 

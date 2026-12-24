@@ -9,7 +9,7 @@ import { RESUME_URL } from '@/lib/site';
 export function ProfessionalSection() {
   return (
     <Section id="professional" title="Professional" note="// what i do">
-      <div className="grid gap-6 md:grid-cols-[1.2fr_0.8fr] md:items-center md:gap-8">
+      <div className="grid gap-6 md:grid-cols-2 md:items-center md:gap-8">
         <div>
           <Motion delay={0.1}>
             <p className="max-w-140 font-sans text-body text-ink-soft">

@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { cn } from '@/lib/cn';
-import type { ContributionDay, ContributionLevel, MonthLabel } from '@/lib/github-activity';
+import type { ContributionDay, ContributionLevel, MonthLabel } from '@/lib/githubActivity';
 
 interface ActivityHeatmapProps {
   weeks: (ContributionDay | null)[][];
@@ -46,7 +46,7 @@ export function ActivityHeatmap({ weeks, monthLabels, totalContributions, dateRa
           <div
             aria-hidden="true"
             style={gridStyle}
-            className="relative mb-2 grid h-4 grid-cols-[repeat(var(--week-count),minmax(0,1fr))] gap-1 font-mono text-[11px] text-ink-soft"
+            className="relative mb-2 grid h-4 grid-cols-[repeat(var(--week-count),minmax(0,1fr))] gap-1 font-mono text-sm text-ink-soft"
           >
             {monthLabels.map(({ label, weekIndex }) => (
               <span
@@ -105,7 +105,7 @@ export function ActivityHeatmap({ weeks, monthLabels, totalContributions, dateRa
         </div>
       </div>
 
-      <div className="mt-3 flex min-h-6 flex-wrap items-center justify-between gap-2 border-t border-ink/15 pt-3 font-mono text-[11px] text-ink-soft">
+      <div className="mt-3 flex min-h-6 flex-wrap items-center justify-between gap-2 border-t border-ink/15 pt-3 font-mono text-sm text-ink-soft">
         <span>
           {selectedDay ? (
             <>

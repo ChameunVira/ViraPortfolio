@@ -56,6 +56,7 @@ export const projects: Project[] = [
     heroVariant: 'storefront',
     gallery: [
       { src: '/projects/estore_infront.png', caption: 'Online storefront' },
+      { src: '/projects/estore_profile.png', caption: 'Profile' },
       { src: '/projects/estore_product_management.png', caption: 'Product management' },
       { src: '/projects/estore_order_management.png', caption: 'Order management' },
     ],
@@ -153,7 +154,7 @@ export const projects: Project[] = [
     slug: 'bacii',
     index: 6,
     title: 'bacii',
-    thumbnail: '/projects/project-thumbnail/BACII_thumbnail.jpeg',
+    thumbnail: '/projects/project-thumbnail/BACII_thumbnail.jpg',
     tagline: 'A BAC II calculator designed to help Cambodian students calculate exam results.',
     githubUrl: 'https://github.com/ChamreunVira/bacii-grade-calculate',
     liveUrl: 'https://bacii.online',
