@@ -1,5 +1,10 @@
-import https from 'node:https';
 import { NextResponse } from 'next/server';
+import { createRateLimiter, getClientIp, rateLimitHeaders } from '@/lib/rateLimit';
+import {
+  TelegramConfigError,
+  TelegramDeliveryError,
+  telegramService,
+} from '@/services/telegramService';
 
 export const runtime = 'nodejs';
 
@@ -11,60 +16,40 @@ interface ContactPayload {
   website?: unknown;
 }
 
-function escapeHtml(value: string): string {
-  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-}
+const contactRateLimiter = createRateLimiter({
+  windowMs: 60_000,
+  maxRequests: 5,
+});
 
 function asTrimmedString(value: unknown, maxLength: number): string {
   if (typeof value !== 'string') return '';
   return value.trim().slice(0, maxLength);
 }
 
-function postJsonIpv4(url: string, body: unknown): Promise<{ statusCode: number; body: string }> {
-  return new Promise((resolve, reject) => {
-    const payload = JSON.stringify(body);
-    const req = https.request(
-      url,
-      {
-        method: 'POST',
-        family: 4,
-        timeout: 10000,
-        headers: {
-          'Content-Type': 'application/json',
-          'Content-Length': Buffer.byteLength(payload),
-        },
-      },
-      (res) => {
-        const chunks: Buffer[] = [];
-        res.on('data', (chunk: Buffer) => chunks.push(chunk));
-        res.on('end', () => {
-          resolve({
-            statusCode: res.statusCode ?? 500,
-            body: Buffer.concat(chunks).toString('utf8'),
-          });
-        });
-      },
-    );
-
-    req.on('timeout', () => {
-      req.destroy(new Error('Request to Telegram timed out'));
-    });
-    req.on('error', reject);
-    req.write(payload);
-    req.end();
-  });
-}
-
 export async function POST(request: Request) {
+  const rateLimit = contactRateLimiter.check(getClientIp(request));
+  const headers = rateLimitHeaders(rateLimit);
+
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { error: `Too many requests. Please try again in ${rateLimit.retryAfterSeconds}s.` },
+      { status: 429, headers },
+    );
+  }
+
   let payload: ContactPayload;
   try {
-    payload = (await request.json()) as ContactPayload;
+    const parsed: unknown = await request.json();
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return NextResponse.json({ error: 'Invalid request body.' }, { status: 400, headers });
+    }
+    payload = parsed as ContactPayload;
   } catch {
-    return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
+    return NextResponse.json({ error: 'Invalid request body.' }, { status: 400, headers });
   }
 
   if (typeof payload.website === 'string' && payload.website.trim().length > 0) {
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true }, { headers });
   }
 
   const topic = asTrimmedString(payload.topic, 60) || 'General';
@@ -73,44 +58,26 @@ export async function POST(request: Request) {
   const message = asTrimmedString(payload.message, 2000);
 
   if (!message) {
-    return NextResponse.json({ error: 'Please write a short note before sending.' }, { status: 400 });
+    return NextResponse.json(
+      { error: 'Please write a short note before sending.' },
+      { status: 400, headers },
+    );
   }
-
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-
-  if (!token || !chatId) {
-    return NextResponse.json({ error: 'Telegram bot is not configured on the server.' }, { status: 500 });
-  }
-
-  const lines = [
-    `<b>New Portfolio Message</b>`,
-    `<b>Topic:</b> ${escapeHtml(topic)}`,
-    `<b>From:</b> ${escapeHtml(name)}`,
-    replyTo ? `<b>Reply to:</b> ${escapeHtml(replyTo)}` : null,
-    '',
-    escapeHtml(message),
-  ].filter((line): line is string => line !== null);
 
   try {
-    const telegramRes = await postJsonIpv4(`https://api.telegram.org/bot${token}/sendMessage`, {
-      chat_id: chatId,
-      text: lines.join('\n'),
-      parse_mode: 'HTML',
-      disable_web_page_preview: true,
-    });
-
-    if (telegramRes.statusCode < 200 || telegramRes.statusCode >= 300) {
-      console.error('Telegram API error:', telegramRes.statusCode, telegramRes.body);
-      return NextResponse.json(
-        { error: 'Could not deliver message to Telegram. Please try again or use a direct link.' },
-        { status: 502 },
-      );
-    }
-
-    return NextResponse.json({ ok: true });
+    await telegramService.sendContactMessage({ topic, name, replyTo, message });
+    return NextResponse.json({ ok: true }, { headers });
   } catch (error) {
-    console.error('Telegram network error:', error);
-    return NextResponse.json({ error: 'Network error while reaching Telegram. Please try again.' }, { status: 502 });
+    if (error instanceof TelegramConfigError) {
+      return NextResponse.json({ error: error.message }, { status: 500, headers });
+    }
+    if (error instanceof TelegramDeliveryError) {
+      return NextResponse.json({ error: error.message }, { status: 502, headers });
+    }
+    console.error('Unexpected contact error:', error);
+    return NextResponse.json(
+      { error: 'Could not send message. Please try again.' },
+      { status: 500, headers },
+    );
   }
 }
