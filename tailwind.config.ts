@@ -25,7 +25,7 @@ const config: Config = {
       fontSize: {
         'hand-note': ['1.375rem', { lineHeight: '1.15', fontWeight: '600' }],
         'hand-heading': ['clamp(1.5rem, 5vw, 2.25rem)', { lineHeight: '1', fontWeight: '700' }],
-        'hand-hero': ['clamp(3rem, 9vw, 5.5rem)', { lineHeight: '0.95', fontWeight: '700' }],
+        'hand-hero': ['clamp(3rem, 9vw, 4.8rem)', { lineHeight: '0.95', fontWeight: '700' }],
         'mono-tag': ['1rem', { lineHeight: '1.25', letterSpacing: '0.06em', fontWeight: '500' }], // 14px
         title: ['clamp(1.5rem, 4vw, 2.5rem)', { lineHeight: '1.1', fontWeight: '700', letterSpacing: '-0.02em' }],
         subtitle: ['1.125rem', { lineHeight: '1.4', fontWeight: '600' }],
