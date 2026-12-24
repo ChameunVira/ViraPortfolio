@@ -49,10 +49,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     };
 
     window.localStorage.setItem(THEME_STORAGE_KEY, nextMode);
-    if (origin) {
-      root.style.setProperty('--theme-x', `${origin.x}px`);
-      root.style.setProperty('--theme-y', `${origin.y}px`);
-    }
+    const x = window.innerWidth;
+    const y = 0;
+    const endRadius = Math.hypot(window.innerWidth, window.innerHeight);
+    root.style.setProperty('--theme-x', `${x}px`);
+    root.style.setProperty('--theme-y', `${y}px`);
+    root.style.setProperty('--theme-radius', `${endRadius}px`);
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const viewTransitionDocument = document as Document & {
@@ -60,13 +62,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     };
 
     if (!reducedMotion && viewTransitionDocument.startViewTransition) {
-      const clearTransitionOrigin = () => {
+      root.dataset.themeTransition = 'true';
+      const clearTransition = () => {
+        delete root.dataset.themeTransition;
         root.style.removeProperty('--theme-x');
         root.style.removeProperty('--theme-y');
+        root.style.removeProperty('--theme-radius');
       };
-      viewTransitionDocument
-        .startViewTransition(applyTheme)
-        .finished.then(clearTransitionOrigin, clearTransitionOrigin);
+      viewTransitionDocument.startViewTransition(applyTheme).finished.then(clearTransition, clearTransition);
     } else {
       applyTheme();
     }

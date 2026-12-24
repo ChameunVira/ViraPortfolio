@@ -22,7 +22,7 @@ export function JourneyItem({ item }: { item: ExperienceItem }) {
     <div className="group relative shadow">
       <span
         aria-hidden="true"
-        className="absolute -left-12 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white text-ink transition-transform duration-200 group-hover:scale-110 sm:-left-12"
+        className="absolute -left-12 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-ink/20 bg-card text-ink transition-transform duration-200 group-hover:scale-110 sm:-left-12"
       >
         <item.icon size={20} />
       </span>

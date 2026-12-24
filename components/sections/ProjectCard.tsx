@@ -10,6 +10,8 @@ interface ProjectCardProps {
   project: Project;
 }
 
+const githubImg = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg';
+
 export function ProjectCard({ project }: ProjectCardProps) {
   const techStack = getTechSkills(project.techStackIds);
   const projectHref = `/projects/${project.slug}`;
@@ -70,8 +72,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
                   className="transition-transform hover:scale-110"
                 >
                   <img
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
-                    alt=""
+                    src={githubImg}
+                    alt="github"
                     className="h-5 w-5 dark:bg-white dark:rounded-full object-contain"
                   />
                 </a>
