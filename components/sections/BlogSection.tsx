@@ -1,15 +1,11 @@
 import { BlogCard } from '@/components/sections/BlogCard';
-import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Section } from '@/components/ui/Section';
 import { StaggerMotion, StaggerItem, Motion } from '@/components/ui/Motion';
 import { blogPosts } from '@/data/blogData';
 
 export function BlogSection() {
   return (
-    <section id="blog" aria-labelledby="blog-title" className="page-container py-24">
-      <Motion>
-        <SectionHeading id="blog-title" title="Blog" note="// stuff i actually wrote" />
-      </Motion>
-
+    <Section id="blog" title="Blog" note="// stuff i actually wrote">
       <Motion delay={0.1}>
         <div className="mb-8 flex items-center justify-between border-b border-dashed border-ink/20 pb-4">
           <p className="font-sans text-body-sm text-ink-soft max-w-lg">
@@ -26,6 +22,6 @@ export function BlogSection() {
           </StaggerItem>
         ))}
       </StaggerMotion>
-    </section>
+    </Section>
   );
 }

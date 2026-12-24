@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, LayoutGrid } from 'lucide-react';
 import { ProjectCard } from '@/components/sections/ProjectCard';
-import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Section } from '@/components/ui/Section';
 import { Motion, StaggerMotion, StaggerItem } from '@/components/ui/Motion';
 import { useDismissible } from '@/hooks/useDismissible';
 import { projectFilters, projects } from '@/data/projectData';
@@ -54,11 +54,7 @@ export function ProjectsSection() {
   }
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="page-container py-24">
-      <Motion>
-        <SectionHeading id="projects-title" title="Projects" note="// stuff i actually built" />
-      </Motion>
-
+    <Section id="projects" title="Projects" note="// stuff i actually built">
       {/* Filter Dropdown */}
       <Motion delay={0.1} className="relative z-20">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-dashed border-ink/20 pb-4">
@@ -133,6 +129,6 @@ export function ProjectsSection() {
           </StaggerItem>
         ))}
       </StaggerMotion>
-    </section>
+    </Section>
   );
 }

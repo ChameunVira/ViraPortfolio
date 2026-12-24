@@ -1,17 +1,14 @@
 import { Motion } from '@/components/ui/Motion';
-import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Section } from '@/components/ui/Section';
 import { Tape } from '../ui/Tape';
 import { Code2, Folder, GraduationCap } from 'lucide-react';
 import Image from 'next/image';
 import illustration from '@/public/images/ViraPromptIllustration.svg';
+import { RESUME_URL } from '@/lib/site';
 
 export function ProfessionalSection() {
   return (
-    <section id="professional" aria-labelledby="professional-title" className="page-container py-24">
-      <Motion>
-        <SectionHeading id="professional-title" title="Professional" note="// what i do" />
-      </Motion>
-
+    <Section id="professional" title="Professional" note="// what i do">
       <div className="grid gap-6 md:grid-cols-[1.2fr_0.8fr] md:items-center md:gap-8">
         <div>
           <Motion delay={0.1}>
@@ -22,7 +19,7 @@ export function ProfessionalSection() {
               </b>{' '}
               student at the{' '}
               <b className="hover:cursor-pointer hover:underline">
-                <a href="https://rupp.edu.kh" target="_blank">
+                <a href="https://rupp.edu.kh" target="_blank" rel="noopener noreferrer">
                   <span>
                     <GraduationCap className="inline-flex p-0.5 bg-paper border border-gray-200 rounded mr-1.5" />
                   </span>{' '}
@@ -38,7 +35,7 @@ export function ProfessionalSection() {
             </p>
 
             <a
-              href="/images/ChamreunVira_Software_Developer_Intern.pdf"
+              href={RESUME_URL}
               target="_blank"
               rel="noreferrer"
               className="mt-8 inline-flex items-center text-[16px] gap-2 border-b border-ink pb-1 font-mono text-mono-tag text-ink transition-colors hover:border-pen hover:text-pen focus-visible:text-pen"
@@ -62,6 +59,6 @@ export function ProfessionalSection() {
           </figure>
         </Motion>
       </div>
-    </section>
+    </Section>
   );
 }

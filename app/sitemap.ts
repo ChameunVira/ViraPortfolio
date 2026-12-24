@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { projects } from '@/data/projectData';
+import { SITE_URL as BASE_URL } from '@/lib/site';
 
-const BASE_URL = 'https://chamreunvira.me';
 const LAST_MODIFIED = new Date('2026-12-20');
 
 export default function sitemap(): MetadataRoute.Sitemap {

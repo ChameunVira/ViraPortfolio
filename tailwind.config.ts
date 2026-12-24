@@ -19,7 +19,7 @@ const config: Config = {
       },
       fontSize: {
         'hand-note': ['1.375rem', { lineHeight: '1.15', fontWeight: '600' }],
-        'hand-heading': ['clamp(2.5rem, 6vw, 3.5rem)', { lineHeight: '1', fontWeight: '700' }],
+        'hand-heading': ['clamp(2.25rem, 5vw, 3rem)', { lineHeight: '1', fontWeight: '700' }],
         'hand-hero': ['clamp(3rem, 9vw, 5.5rem)', { lineHeight: '0.95', fontWeight: '700' }],
         'mono-tag': ['0.875rem', { lineHeight: '1.25', letterSpacing: '0.06em', fontWeight: '500' }], // 14px
         title: ['clamp(1.75rem, 4vw, 2.5rem)', { lineHeight: '1.1', fontWeight: '700', letterSpacing: '-0.02em' }],

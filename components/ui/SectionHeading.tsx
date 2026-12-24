@@ -19,7 +19,7 @@ export function SectionHeading({ id, title, note }: SectionHeadingProps) {
           {title}
         </h2>
 
-        {/* Red-pen underline that draws itself when scrolled into view */}
+        {/* draw line animation */}
         <svg
           aria-hidden="true"
           viewBox="0 0 200 12"

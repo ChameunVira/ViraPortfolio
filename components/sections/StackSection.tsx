@@ -1,15 +1,11 @@
-import { Motion, StaggerMotion, StaggerItem } from '@/components/ui/Motion';
-import { SectionHeading } from '@/components/ui/SectionHeading';
+import { StaggerMotion, StaggerItem } from '@/components/ui/Motion';
+import { Section } from '@/components/ui/Section';
 import { TechChip } from '@/components/ui/TechChip';
 import { techCategories, techSkills } from '@/data/techSkillData';
 
 export function StackSection() {
   return (
-    <section id="stack" aria-labelledby="stack-title" className="page-container py-24">
-      <Motion>
-        <SectionHeading id="stack-title" title="Stack" note="hover a chip, it colors in ✦" />
-      </Motion>
-
+    <Section id="stack" title="Stack" note="hover a chip, it colors in ✦">
       <StaggerMotion className="grid gap-8 sm:grid-cols-2" staggerDelay={0.1}>
         {techCategories.map((category) => (
           <StaggerItem key={category}>
@@ -24,6 +20,6 @@ export function StackSection() {
           </StaggerItem>
         ))}
       </StaggerMotion>
-    </section>
+    </Section>
   );
 }

@@ -1,3 +1,4 @@
+import { Metadata } from 'next';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { Hero } from '@/components/sections/Hero';
 import { JourneySection } from '@/components/sections/JourneySection';
@@ -5,10 +6,9 @@ import { ProjectsSection } from '@/components/sections/ProjectsSection';
 import { ProfessionalSection } from '@/components/sections/ProfessionalSection';
 import { StackSection } from '@/components/sections/StackSection';
 import { BlogSection } from '@/components/sections/BlogSection';
-import { SketchDivider } from '@/components/ui/SketchDivider';
+import { SectionDivider } from '@/components/ui/SketchDivider';
 import { ScrollToTopButton } from '@/components/ui/ScrollToTopButton';
 import { ActivitySection } from '@/components/sections/ActivitySection';
-import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   alternates: {
@@ -20,33 +20,19 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <div className="page-container">
-        <SketchDivider />
-      </div>
+      <SectionDivider />
       <ActivitySection />
-      <div className="page-container">
-        <SketchDivider />
-      </div>
+      <SectionDivider />
       <ProjectsSection />
-      <div className="page-container">
-        <SketchDivider />
-      </div>
+      <SectionDivider />
       <ProfessionalSection />
-      <div className="page-container">
-        <SketchDivider />
-      </div>
+      <SectionDivider />
       <JourneySection />
-      <div className="page-container">
-        <SketchDivider />
-      </div>
+      <SectionDivider />
       <StackSection />
-      <div className="page-container">
-        <SketchDivider />
-      </div>
+      <SectionDivider />
       <BlogSection />
-      <div className="page-container">
-        <SketchDivider />
-      </div>
+      <SectionDivider />
       <ContactSection />
       <ScrollToTopButton />
     </>

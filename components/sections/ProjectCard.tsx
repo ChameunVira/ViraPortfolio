@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ChevronRight, Divide, Globe } from 'lucide-react';
+import { ChevronRight, Globe } from 'lucide-react';
 
 import { Tape } from '@/components/ui/Tape';
 import { Project } from '@/types';

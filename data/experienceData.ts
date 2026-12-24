@@ -1,5 +1,5 @@
 import { ExperienceItem } from '@/types';
-import { Briefcase, Building2, GraduationCap, Hammer } from 'lucide-react';
+import { Building2, GraduationCap, Hammer } from 'lucide-react';
 
 export const experienceItems: ExperienceItem[] = [
   {

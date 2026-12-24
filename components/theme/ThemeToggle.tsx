@@ -1,7 +1,8 @@
 'use client';
 
 import { Check, Monitor, Moon, Sun } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import { useDismissible } from '@/hooks/useDismissible';
 import { useTheme, type ThemeMode } from './ThemeProvider';
 
 const OPTIONS: { mode: ThemeMode; label: string; Icon: typeof Sun }[] = [
@@ -18,24 +19,12 @@ export function ThemeToggle() {
   const selected = OPTIONS.find((option) => option.mode === mode) ?? OPTIONS[0];
   const SelectedIcon = selected.Icon;
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const closeOnPointerDown = (event: PointerEvent) => {
-      if (event.target instanceof Node && !menuRef.current?.contains(event.target)) setIsOpen(false);
-    };
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setIsOpen(false);
-        buttonRef.current?.focus();
-      }
-    };
-    document.addEventListener('pointerdown', closeOnPointerDown);
-    document.addEventListener('keydown', closeOnEscape);
-    return () => {
-      document.removeEventListener('pointerdown', closeOnPointerDown);
-      document.removeEventListener('keydown', closeOnEscape);
-    };
-  }, [isOpen]);
+  useDismissible({
+    enabled: isOpen,
+    ref: menuRef,
+    onDismiss: () => setIsOpen(false),
+    returnFocusTo: buttonRef,
+  });
 
   const selectTheme = (nextMode: ThemeMode, event: React.MouseEvent<HTMLButtonElement>) => {
     setTheme(nextMode, { x: event.clientX, y: event.clientY });

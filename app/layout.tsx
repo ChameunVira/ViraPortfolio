@@ -4,14 +4,16 @@ import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ThemeProvider } from '@/components/theme/ThemeProvider';
 import { profile } from '@/data/profileData';
+import { PROFILE_IMAGE, SITE_NAME, SITE_URL } from '@/lib/site';
+import { THEME_INIT_SCRIPT } from '@/lib/theme';
 import './globals.css';
 
 const caveat = Caveat({ subsets: ['latin'], variable: '--font-caveat', display: 'swap' });
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const jetBrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains-mono', display: 'swap' });
 
-const siteUrl = 'https://chamreunvira.me';
-const profileImage = '/images/ChamreunVira_Profile.png';
+const siteUrl = SITE_URL;
+const profileImage = PROFILE_IMAGE;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -20,7 +22,7 @@ export const metadata: Metadata = {
     default: 'Chamreun Vira - Software Developer Portfolio',
     template: '%s | Chamreun Vira',
   },
-  applicationName: 'Chamreun Vira Portfolio',
+  applicationName: SITE_NAME,
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
   publisher: profile.name,
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     description:
       'Discover my software development projects, backend engineering skills, and experience building web applications and REST APIs.',
     url: '/',
-    siteName: 'Chamreun Vira Portfolio',
+    siteName: SITE_NAME,
     type: 'website',
     locale: 'en_US',
     images: [
@@ -94,7 +96,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${siteUrl}/#website`,
-    name: 'Chamreun Vira Portfolio',
+    name: SITE_NAME,
     url: siteUrl,
     description: metadata.description,
     author: { '@id': `${siteUrl}/#person` },
@@ -107,12 +109,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       suppressHydrationWarning
     >
       <head>
-        <script
-          id="theme-init"
-          dangerouslySetInnerHTML={{
-            __html: `try { const saved = localStorage.getItem('portfolio-theme') || 'light'; const dark = saved === 'dark' || (saved === 'system' && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.dataset.theme = dark ? 'dark' : 'light'; } catch {}`,
-          }}
-        />
+        <script id="theme-init" dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <script
           id="person-schema"
           type="application/ld+json"

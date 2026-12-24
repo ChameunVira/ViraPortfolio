@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { Annotation } from '@/components/ui/Annotation';
+import { BackLink } from '@/components/ui/BackLink';
 import { ImageLightbox } from '@/components/ui/ImageLightbox';
+import { NextUpLink } from '@/components/ui/NextUpLink';
 import { SketchDivider } from '@/components/ui/SketchDivider';
-import { Tape } from '@/components/ui/Tape';
 import { TechChip } from '@/components/ui/TechChip';
 import { formatProjectTag } from '@/lib/format';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { getProjectBySlug, projects } from '@/data/projectData';
 import { getTechSkills } from '@/data/techSkillData';
 
@@ -44,12 +43,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <article className="page-container pb-20 pt-8">
-      <Link
-        href="/#projects"
-        className="flex items-center font-hand text-3xl text-ink underline-offset-4 hover:underline"
-      >
-        <ChevronLeft size={24} /> back to projects
-      </Link>
+      <BackLink href="/#projects">back to projects</BackLink>
 
       <header className="mt-8 flex flex-wrap items-end justify-between gap-6">
         <div>
@@ -134,14 +128,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <ImageLightbox images={project.gallery} projectTitle={project.title} />
       </section>
 
-      <nav aria-label="Next project" className="mt-16 border-t border-ink pt-6">
-        <Link
-          href={`/projects/${nextProject.slug}`}
-          className="flex items-center font-hand text-3xl text-ink underline-offset-4 hover:underline"
-        >
-          next up: {nextProject.title} <ChevronRight />
-        </Link>
-      </nav>
+      <NextUpLink
+        href={`/projects/${nextProject.slug}`}
+        title={nextProject.title}
+        ariaLabel="Next project"
+        className="mt-16"
+      />
     </article>
   );
 }

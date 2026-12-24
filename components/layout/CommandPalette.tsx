@@ -9,6 +9,7 @@ import { blogPosts } from '@/data/blogData';
 import { profile } from '@/data/profileData';
 import { projects } from '@/data/projectData';
 import { cn } from '@/lib/cn';
+import { RESUME_URL } from '@/lib/site';
 
 type CommandGroup = 'Page' | 'Project' | 'Blog' | 'Action';
 
@@ -19,7 +20,6 @@ interface Command {
   run: () => string | void;
 }
 
-const RESUME_URL = '/images/ChamreunVira_Software_Developer_Intern.pdf';
 const FEEDBACK_DURATION_MS = 900;
 
 const PAGE_LINKS = [
@@ -43,6 +43,7 @@ export function CommandPalette() {
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const closePalette = useCallback(() => {
     setIsOpen(false);
@@ -51,32 +52,26 @@ export function CommandPalette() {
     triggerRef.current?.focus();
   }, []);
 
-  const sectionQurey = PAGE_LINKS.map(({ id, label }) => ({
-    id: `page-${id}`,
-    label,
-    group: 'Page' as const,
-    run: () => router.push(`/#${id}`),
-  }));
-
-  const projectQuery = projects.map((project) => ({
-    id: `project-${project.slug}`,
-    label: project.title,
-    group: 'Project' as const,
-    run: () => router.push(`/projects/${project.slug}`),
-  }));
-
-  const blogQuery = blogPosts.map((post) => ({
-    id: `blog-${post.slug}`,
-    label: post.title,
-    group: 'Blog' as const,
-    run: () => router.push(`/blog/${post.slug}`),
-  }));
-
   const commands = useMemo<Command[]>(
     () => [
-      ...sectionQurey,
-      ...projectQuery,
-      ...blogQuery,
+      ...PAGE_LINKS.map(({ id, label }) => ({
+        id: `page-${id}`,
+        label,
+        group: 'Page' as const,
+        run: () => router.push(`/#${id}`),
+      })),
+      ...projects.map((project) => ({
+        id: `project-${project.slug}`,
+        label: project.title,
+        group: 'Project' as const,
+        run: () => router.push(`/projects/${project.slug}`),
+      })),
+      ...blogPosts.map((post) => ({
+        id: `blog-${post.slug}`,
+        label: post.title,
+        group: 'Blog' as const,
+        run: () => router.push(`/blog/${post.slug}`),
+      })),
       {
         id: 'action-copy-email',
         label: 'Copy email',
@@ -116,13 +111,20 @@ export function CommandPalette() {
 
       if (message) {
         setFeedback(message);
-        window.setTimeout(closePalette, FEEDBACK_DURATION_MS);
+        if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+        feedbackTimerRef.current = setTimeout(closePalette, FEEDBACK_DURATION_MS);
         return;
       }
       closePalette();
     },
     [closePalette],
   );
+
+  useEffect(() => {
+    return () => {
+      if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     setShortcutLabel(/Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘K' : 'Ctrl K');

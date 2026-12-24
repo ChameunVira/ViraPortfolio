@@ -1,9 +1,7 @@
-import { experienceItems } from '@/data/experienceData';
 import { cn } from '@/lib/cn';
 import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
-
-type ExperienceItem = (typeof experienceItems)[number];
+import type { ExperienceItem } from '@/types';
 
 const bulletListClassName =
   'list-disc space-y-1.5 pl-5 font-sans text-body leading-relaxed text-ink-soft marker:text-ink';

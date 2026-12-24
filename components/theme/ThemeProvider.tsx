@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { THEME_STORAGE_KEY } from '@/lib/theme';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 
@@ -10,7 +11,6 @@ interface ThemeContextValue {
   setTheme: (mode: ThemeMode, origin?: { x: number; y: number }) => void;
 }
 
-const STORAGE_KEY = 'portfolio-theme';
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function getResolvedTheme(mode: ThemeMode): 'light' | 'dark' {
@@ -24,7 +24,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [mode, setMode] = useState<ThemeMode>('light');
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
+    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (stored === 'light' || stored === 'dark' || stored === 'system') setMode(stored);
   }, []);
 
@@ -48,7 +48,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       });
     };
 
-    window.localStorage.setItem(STORAGE_KEY, nextMode);
+    window.localStorage.setItem(THEME_STORAGE_KEY, nextMode);
     if (origin) {
       root.style.setProperty('--theme-x', `${origin.x}px`);
       root.style.setProperty('--theme-y', `${origin.y}px`);

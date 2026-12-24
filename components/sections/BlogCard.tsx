@@ -4,21 +4,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight, Clock } from 'lucide-react';
 import { Tape } from '@/components/ui/Tape';
+import { BlogTagList } from '@/components/ui/BlogTagList';
 import { BlogPost } from '@/types';
 
 interface BlogCardProps {
   post: BlogPost;
 }
-
-const tagStyles: Record<string, string> = {
-  dev: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-  backend: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  frontend: 'bg-sky-50 text-sky-700 border-sky-200',
-  career: 'bg-amber-50 text-amber-700 border-amber-200',
-  tools: 'bg-purple-50 text-purple-700 border-purple-200',
-  thoughts: 'bg-rose-50 text-rose-700 border-rose-200',
-  tutorial: 'bg-teal-50 text-teal-700 border-teal-200',
-};
 
 export function BlogCard({ post }: BlogCardProps) {
   return (
@@ -47,16 +38,7 @@ export function BlogCard({ post }: BlogCardProps) {
         {/* Content */}
         <div className="p-4 sm:p-5">
           {/* Tags */}
-          <ul className="mb-3 flex flex-wrap gap-1.5" aria-label="Blog tags">
-            {post.tags.map((tag) => (
-              <li
-                key={tag}
-                className={`border px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest ${tagStyles[tag] ?? 'bg-card text-ink-soft border-ink/20'}`}
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
+          <BlogTagList tags={post.tags} variant="card" />
 
           <h3 className="font-hand text-2xl font-bold leading-tight tracking-wide text-red-600 line-clamp-2">
             {post.title}

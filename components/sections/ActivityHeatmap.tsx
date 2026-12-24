@@ -2,19 +2,7 @@
 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { cn } from '@/lib/cn';
-
-export type ContributionLevel = 0 | 1 | 2 | 3 | 4;
-
-export interface ContributionDay {
-  date: string;
-  count: number;
-  level: ContributionLevel;
-}
-
-export interface MonthLabel {
-  label: string;
-  weekIndex: number;
-}
+import type { ContributionDay, ContributionLevel, MonthLabel } from '@/lib/github-activity';
 
 interface ActivityHeatmapProps {
   weeks: (ContributionDay | null)[][];

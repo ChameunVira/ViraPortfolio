@@ -17,10 +17,4 @@ export const profile = {
     alt: 'Two friends taking a selfie on a sunny open-air corridor, with a table of lunch in the foreground and Phnom Penh buildings behind them',
     caption: 'lunch break, no bugs',
   },
-  desk: [
-    { label: 'backend', value: 'Java, Spring Boot, Node.js' },
-    { label: 'data', value: 'PostgreSQL, MongoDB' },
-    { label: 'frontend', value: 'React, Next.js, Vue, Angular' },
-    { label: 'hardware', value: 'ESP32, Raspberry Pi' },
-  ],
 } as const;

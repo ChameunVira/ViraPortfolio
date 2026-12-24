@@ -8,7 +8,7 @@ import { Menu, X } from 'lucide-react';
 import { useDismissible } from '@/hooks/useDismissible';
 import { profile } from '@/data/profileData';
 import { useActiveSection } from '@/hooks/useActiveSection';
-import { useScrollProgress } from '@/hooks/useScrollProgess';
+import { useScrollProgress } from '@/hooks/useScrollProgress';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 
 import HEADER_LOGO_LIGHT from '@/public/images/header_logo.svg';
