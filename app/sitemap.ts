@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { portfolioComponents } from '@/data/componentData';
 import { projects } from '@/data/projectData';
 import { SITE_URL as BASE_URL } from '@/lib/site';
 
@@ -24,7 +25,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
+    {
+      url: `${BASE_URL}/components`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
   ];
+
+  const componentRoutes: MetadataRoute.Sitemap = portfolioComponents.map((item) => ({
+    url: `${BASE_URL}/components/${item.slug}`,
+    lastModified: LAST_MODIFIED,
+    changeFrequency: 'monthly',
+    priority: 0.75,
+  }));
 
   const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
     url: `${BASE_URL}/projects/${project.index}`,
@@ -33,5 +47,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...projectRoutes];
+  return [...staticRoutes, ...componentRoutes, ...projectRoutes];
 }

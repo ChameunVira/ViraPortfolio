@@ -45,12 +45,12 @@ export const metadata: Metadata = {
     ],
   },
 
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Chamreun Vira | Backend Developer Portfolio',
-    description: 'Backend development projects, technical skills, and software engineering experience.',
-    images: [profileImage],
-  },
+  // twitter: {
+  //   card: 'summary_large_image',
+  //   title: 'Chamreun Vira | Backend Developer Portfolio',
+  //   description: 'Backend development projects, technical skills, and software engineering experience.',
+  //   images: [profileImage],
+  // },
 
   robots: {
     index: true,

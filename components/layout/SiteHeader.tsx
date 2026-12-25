@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 
 import { useDismissible } from '@/hooks/useDismissible';
@@ -25,25 +26,34 @@ interface NavigationLink {
   id: string;
   label: string;
   index: string;
+  href: string;
 }
 
 const NAVIGATION_LINKS: readonly NavigationLink[] = [
-  { id: 'projects', label: 'Projects', index: '01' },
-  { id: 'journey', label: 'Journey', index: '02' },
-  // { id: 'stack', label: 'Stack', index: '03' },
-  { id: 'blog', label: 'Blog', index: '04' },
-  { id: 'contact', label: 'Contact', index: '05' },
+  { id: 'projects', label: 'Projects', index: '01', href: '/#projects' },
+  { id: 'components', label: 'Components', index: '02', href: '/components' },
+  { id: 'journey', label: 'Journey', index: '03', href: '/#journey' },
+  { id: 'blog', label: 'Blog', index: '04', href: '/#blog' },
+  // { id: 'contact', label: 'Contact', index: '05', href: '/#contact' },
 ];
 
-const SECTION_IDS = NAVIGATION_LINKS.map((link) => link.id);
+const SECTION_IDS = NAVIGATION_LINKS.filter((link) => link.href.startsWith('/#')).map((link) => link.id);
 const DESKTOP_MEDIA_QUERY = '(min-width: 768px)';
 const LOGO_CLASS_NAME = 'h-6 w-auto object-contain transition-transform group-hover:-rotate-6';
 
 export function SiteHeader() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const headerRef = useRef<HTMLElement>(null);
+  const pathname = usePathname();
   const activeSectionId = useActiveSection(SECTION_IDS);
   const { isScrolled, progressBarRef } = useScrollProgress();
+
+  const isLinkActive = (link: NavigationLink) => {
+    if (link.href === '/components') {
+      return pathname.startsWith('/components');
+    }
+    return pathname === '/' && activeSectionId === link.id;
+  };
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
@@ -108,7 +118,7 @@ export function SiteHeader() {
           <ul className="flex items-center gap-4 font-mono text-[15px]">
             {NAVIGATION_LINKS.map((link) => (
               <li key={link.id}>
-                <DesktopNavLink link={link} isActive={activeSectionId === link.id} />
+                <DesktopNavLink link={link} isActive={isLinkActive(link)} />
               </li>
             ))}
           </ul>
@@ -154,7 +164,7 @@ export function SiteHeader() {
           <ul className="flex flex-col gap-1 px-6 py-4 font-mono text-sm">
             {NAVIGATION_LINKS.map((link) => (
               <li key={link.id}>
-                <MobileNavLink link={link} isActive={activeSectionId === link.id} onNavigate={closeMobileMenu} />
+                <MobileNavLink link={link} isActive={isLinkActive(link)} onNavigate={closeMobileMenu} />
               </li>
             ))}
           </ul>
@@ -167,8 +177,8 @@ export function SiteHeader() {
 function DesktopNavLink({ link, isActive }: NavLinkProps) {
   return (
     <Link
-      href={`/#${link.id}`}
-      aria-current={isActive ? 'location' : undefined}
+      href={link.href}
+      aria-current={isActive ? 'page' : undefined}
       className={`group relative font-medium flex items-center gap-1.5 px-1 py-1 transition-colors ${
         isActive ? 'font-semibold text-ink' : 'text-ink-soft hover:text-ink'
       }`}
@@ -204,9 +214,9 @@ function DesktopNavLink({ link, isActive }: NavLinkProps) {
 function MobileNavLink({ link, isActive, onNavigate }: NavLinkProps) {
   return (
     <Link
-      href={`/#${link.id}`}
+      href={link.href}
       onClick={onNavigate}
-      aria-current={isActive ? 'location' : undefined}
+      aria-current={isActive ? 'page' : undefined}
       className={`flex items-center gap-3 border-l-2 py-2 pl-3 transition-colors ${
         isActive
           ? 'border-red-500 bg-amber-200/40 text-ink'

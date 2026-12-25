@@ -19,7 +19,7 @@ const config: Config = {
       },
       fontFamily: {
         hand: ['var(--font-caveat)', 'Segoe Print', 'cursive'],
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-inter)', 'sys  tem-ui', 'sans-serif'],
         mono: ['var(--font-jetbrains-mono)', 'ui-monospace', 'monospace'],
       },
       fontSize: {
@@ -29,7 +29,7 @@ const config: Config = {
         'mono-tag': ['1rem', { lineHeight: '1.25', letterSpacing: '0.06em', fontWeight: '500' }], // 14px
         title: ['clamp(1.5rem, 4vw, 2.5rem)', { lineHeight: '1.1', fontWeight: '700', letterSpacing: '-0.02em' }],
         subtitle: ['1.125rem', { lineHeight: '1.4', fontWeight: '600' }],
-        body: ['1.25rem', { lineHeight: '1.75', fontWeight: '400' }], // 18px
+        body: ['1.2rem', { lineHeight: '1.75', fontWeight: '400' }], // 18px
         'body-sm': ['1.15rem', { lineHeight: '1.6', fontWeight: '400' }], // 16px
       },
       boxShadow: {

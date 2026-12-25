@@ -9,6 +9,7 @@ import {
   ArrowUp,
   BookOpen,
   Check,
+  Component,
   Copy,
   CornerDownLeft,
   FileText,
@@ -23,6 +24,7 @@ import {
 } from 'lucide-react';
 import { useTheme, type ThemeMode } from '@/components/theme/ThemeProvider';
 import { blogPosts } from '@/data/blogData';
+import { portfolioComponents } from '@/data/componentData';
 import { profile } from '@/data/profileData';
 import { projects } from '@/data/projectData';
 import { cn } from '@/lib/cn';
@@ -107,6 +109,24 @@ export function CommandPalette() {
           <FolderKanban className="h-4 w-4 text-ink-soft" aria-hidden="true" />
         ),
         run: () => router.push(`/projects/${project.slug}`),
+      })),
+      {
+        id: 'page-components',
+        label: 'Components',
+        description: 'Reusable UI kit & live labs',
+        searchText: 'components ui kit qrkit khqr library',
+        group: 'Pages' as const,
+        icon: <Component className="h-4 w-4 text-ink-soft" aria-hidden="true" />,
+        run: () => router.push('/components'),
+      },
+      ...portfolioComponents.map((item) => ({
+        id: `component-${item.slug}`,
+        label: item.title,
+        description: item.subtitle,
+        searchText: [item.title, item.category, item.brandTag, ...item.techStack.map((t) => t.name)].join(' '),
+        group: 'Pages' as const,
+        icon: <Component className="h-4 w-4 text-ink-soft" aria-hidden="true" />,
+        run: () => router.push(`/components/${item.slug}`),
       })),
       ...PAGE_LINKS.map(({ id, label, description, icon: Icon }) => ({
         id: `page-${id}`,
