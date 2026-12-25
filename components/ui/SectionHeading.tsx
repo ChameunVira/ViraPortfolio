@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion, useReducedMotion } from 'framer-motion';
 import { Annotation } from '@/components/ui/Annotation';
 
 interface SectionHeadingProps {

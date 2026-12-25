@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { domAnimation, LazyMotion } from 'framer-motion';
 import { THEME_STORAGE_KEY } from '@/lib/theme';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
@@ -76,7 +77,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo(() => ({ mode, setTheme }), [mode, setTheme]);
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+  return (
+    <LazyMotion features={domAnimation}>
+      <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+    </LazyMotion>
+  );
 }
 
 export function useTheme() {

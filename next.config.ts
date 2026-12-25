@@ -3,7 +3,8 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
-    minimumCacheTTL: 60, // Cache for 60 seconds instead of the default
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 14_400,
   },
 };
 

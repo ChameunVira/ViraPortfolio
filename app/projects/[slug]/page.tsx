@@ -70,8 +70,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           alt={`${project.gallery[0].caption} featured screen`}
           width={1920}
           height={1080}
+          sizes="(min-width: 1280px) 1200px, 100vw"
           className="h-auto max-h-136 w-full object-cover"
-          priority
+          preload
+          fetchPriority="high"
         />
         <Annotation className="absolute -bottom-10 right-2" tilt="right">
           the real thing

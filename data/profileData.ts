@@ -11,9 +11,9 @@ export const profile = {
   githubHandle: 'ChamreunVira',
   intro: 'I turn coffee, curiosity, and questionable ideas into things that actually work.',
   photo: {
-    src: '/images/ChamreunVira_Profile.png',
-    width: 1448,
-    height: 1086,
+    src: '/images/chamreun-vira-profile.jpg',
+    width: 1172,
+    height: 1342,
     alt: 'Two friends taking a selfie on a sunny open-air corridor, with a table of lunch in the foreground and Phnom Penh buildings behind them',
     caption: 'lunch break, no bugs',
   },

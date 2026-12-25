@@ -86,7 +86,8 @@ export function Hero() {
               alt={profile.photo.alt}
               width={profile.photo.width}
               height={profile.photo.height}
-              priority
+              preload
+              fetchPriority="high"
               sizes="(min-width: 768px) 28rem, 90vw"
               className="block h-auto w-full"
             />

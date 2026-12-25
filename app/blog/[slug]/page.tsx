@@ -96,6 +96,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
           sizes="(min-width: 1280px) 1200px, 100vw"
           className="h-auto max-h-120 w-full border border-ink/20 object-cover"
           preload
+          fetchPriority="high"
         />
         <Annotation className="absolute -bottom-10 right-2" tilt="right">
           scroll down ✦
