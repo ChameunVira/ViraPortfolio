@@ -20,14 +20,16 @@ export function ComponentCard({ item }: ComponentCardProps) {
     >
       <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-1" />
 
-      <div className="relative flex min-h-54 items-center justify-center bg-white p-6">
+      <div className="relative flex min-h-54 items-center justify-center overflow-hidden bg-white p-6">
         <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 bg-paper/90 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-soft">
           {item.slug === 'qrkit-khqr' ? (
             <KHQRBrandMark className="h-2.5 w-auto text-[#e1232e]" />
           ) : (
-            <CategoryIcon category={item.category} />
+            <>
+              <CategoryIcon category={item.category} />
+              <span>{item.brandTag}</span>
+            </>
           )}
-          <span>{item.brandTag}</span>
         </span>
 
         <StatusPill status={item.status} className="absolute right-3 top-3" />

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Caveat, Inter, JetBrains_Mono } from 'next/font/google';
+import { Caveat, Geist, JetBrains_Mono } from 'next/font/google';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ThemeProvider } from '@/components/theme/ThemeProvider';
@@ -9,7 +9,7 @@ import { THEME_INIT_SCRIPT } from '@/lib/theme';
 import './globals.css';
 
 const caveat = Caveat({ subsets: ['latin'], variable: '--font-caveat', display: 'swap' });
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const inter = Geist({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const jetBrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains-mono', display: 'swap' });
 
 const siteUrl = SITE_URL;

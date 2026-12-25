@@ -53,7 +53,7 @@ export interface PortfolioComponentItem {
 export const COMPONENT_CATEGORIES: { id: 'all' | ComponentCategory; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'payment', label: 'Payment' },
-  { id: 'input', label: 'Input' },
-  { id: 'feedback', label: 'Feedback' },
-  { id: 'layout', label: 'Layout' },
+  // { id: 'input', label: 'Input' },
+  // { id: 'feedback', label: 'Feedback' },
+  // { id: 'layout', label: 'Layout' },
 ];

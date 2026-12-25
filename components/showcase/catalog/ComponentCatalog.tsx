@@ -32,7 +32,7 @@ export function ComponentCatalog({ items }: ComponentCatalogProps) {
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(category.id)}
                 className={cn(
-                  'inline-flex cursor-pointer items-center gap-2 px-3.5 py-1.5 font-mono text-xs font-medium transition-colors',
+                  'inline-flex cursor-pointer items-center gap-2 px-3.5 py-1.5 font-mono text-mono-tag transition-colors',
                   isActive ? 'bg-ink text-paper' : 'bg-card text-ink-soft hover:text-ink',
                 )}
               >

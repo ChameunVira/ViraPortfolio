@@ -8,7 +8,7 @@ const SUBJECTS = [
 
 export function GradeCardMiniPreview() {
   return (
-    <div className="w-full max-w-[265px] rounded-xl bg-paper p-3.5 text-ink">
+    <div className="w-full max-w-66.25 rounded-xl bg-paper p-3.5 text-ink">
       <div className="flex items-center justify-between">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-wider text-ink-soft">BAC II Science</p>

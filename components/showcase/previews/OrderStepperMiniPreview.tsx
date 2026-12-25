@@ -8,7 +8,7 @@ const STEPS = [
 
 export function OrderStepperMiniPreview() {
   return (
-    <div className="w-full max-w-[265px] rounded-xl bg-paper p-3.5 text-ink">
+    <div className="w-full max-w-66.25 rounded-xl bg-paper p-3.5 text-ink">
       <div className="mb-2.5 flex items-center justify-between">
         <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-ink">
           <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />

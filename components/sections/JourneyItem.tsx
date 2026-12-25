@@ -4,7 +4,7 @@ import { useState } from 'react';
 import type { ExperienceItem } from '@/types';
 
 const bulletListClassName =
-  'list-disc space-y-1.5 pl-5 font-sans text-body leading-relaxed text-ink-soft marker:text-ink';
+  'list-disc space-y-1.5 pl-5 text-lg font-sans leading-relaxed text-ink-soft marker:text-ink';
 
 export function JourneyItem({ item }: { item: ExperienceItem }) {
   const [isExpanded, setIsExpanded] = useState(false);

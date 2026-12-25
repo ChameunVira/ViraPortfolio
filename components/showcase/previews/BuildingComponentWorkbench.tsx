@@ -45,7 +45,7 @@ export function BuildingComponentWorkbench({ slug }: { slug: string }) {
                 onClick={() => setUsd(preset)}
                 className={cn(
                   'cursor-pointer rounded-md px-3 py-1 font-mono text-xs transition-colors',
-                  usd === preset ? 'bg-ink text-paper' : 'bg-paper text-ink-soft hover:text-ink',
+                  usd === preset ? 'bg-ink/10 text-ink' : 'bg-paper text-ink-soft hover:text-ink',
                 )}
               >
                 ${preset}

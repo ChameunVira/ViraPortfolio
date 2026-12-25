@@ -13,10 +13,7 @@ export type {
   PortfolioComponentItem,
 } from './componentTypes';
 
-export const portfolioComponents: PortfolioComponentItem[] = [
-  qrkitKhqrComponent,
-  ...buildingComponents,
-];
+export const portfolioComponents: PortfolioComponentItem[] = [qrkitKhqrComponent];
 
 export function getComponentBySlug(slug: string): PortfolioComponentItem | undefined {
   return portfolioComponents.find((item) => item.slug === slug);

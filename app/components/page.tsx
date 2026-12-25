@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+
 import { Annotation } from '@/components/ui/Annotation';
 import { SketchDivider } from '@/components/ui/SketchDivider';
 import { ComponentCatalog } from '@/components/showcase/catalog/ComponentCatalog';
@@ -6,8 +7,7 @@ import { portfolioComponents } from '@/data/componentData';
 
 export const metadata: Metadata = {
   title: 'Components',
-  description:
-    'Reusable UI components and utilities extracted from real projects for React, Next.js, and Vue 3.',
+  description: 'Reusable UI components and utilities extracted from real projects for React, Next.js, and Vue 3.',
 };
 
 export default function ComponentsPage() {
@@ -15,10 +15,11 @@ export default function ComponentsPage() {
     <section className="page-container pb-24 pt-12">
       <header className="relative mb-10 flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-2xl">
-          <p className="font-mono text-mono-tag text-pen">// workshop bench</p>
+          <p className="font-hand text-hand-note text-pen">// workshop bench</p>
           <h1 className="mt-2 font-hand text-hand-hero text-ink">Components</h1>
-          <p className="mt-3 font-sans text-body text-ink-soft">
-            Reusable UI pieces extracted from my real projects — built for React, Next.js, and Vue 3 with shared TypeScript logic.
+          <p className="mt-3 font-sans text-lg text-ink-soft">
+            Reusable UI pieces extracted from my real projects — built for React, Next.js, and Vue 3 with shared
+            TypeScript logic.
           </p>
         </div>
 

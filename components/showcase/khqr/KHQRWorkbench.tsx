@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { RotateCcw } from 'lucide-react';
+import { CreditCard, LayoutPanelLeft, RotateCcw } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { KHQRCardPreview } from './KHQRCardPreview';
 import { KHQRCheckoutModal } from './KHQRCheckoutModal';
@@ -32,22 +32,29 @@ export function KHQRWorkbench() {
 
   return (
     <div className="space-y-4">
-      <div className="bg-card p-4 sm:p-8">
+      <div className="bg-white p-4 sm:p-8">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex bg-card p-1 font-mono text-xs">
-            {(['modal', 'card'] as const).map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => setMode(m)}
-                className={cn(
-                  'cursor-pointer px-3 py-1 font-medium transition-colors',
-                  mode === m ? 'bg-ink text-paper' : 'text-ink-soft hover:text-ink',
-                )}
-              >
-                {m === 'modal' ? 'Checkout modal' : 'Card only'}
-              </button>
-            ))}
+            <button
+              type="button"
+              onClick={() => setMode('modal')}
+              className={cn(
+                'inline-flex cursor-pointer items-center gap-1.5 px-3 py-1 font-medium transition-colors',
+                mode === 'modal' ? 'bg-ink/10 text-ink' : 'text-ink-soft hover:bg-paper hover:text-ink',
+              )}
+            >
+              Checkout modal
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode('card')}
+              className={cn(
+                'inline-flex cursor-pointer items-center gap-1.5 px-3 py-1 font-medium transition-colors',
+                mode === 'card' ? 'bg-ink/10 text-ink' : 'text-ink-soft hover:bg-paper hover:text-ink',
+              )}
+            >
+              Card only
+            </button>
           </div>
 
           <button
@@ -58,7 +65,7 @@ export function KHQRWorkbench() {
             }}
             className="inline-flex cursor-pointer items-center gap-1.5 bg-card px-3 py-1.5 font-mono text-xs text-ink-soft transition-colors hover:text-ink"
           >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            <RotateCcw className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
             Reset timer
           </button>
         </div>

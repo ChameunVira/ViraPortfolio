@@ -9,7 +9,7 @@ export function ComponentApiTables({ propsList, eventsList }: ComponentApiTables
   return (
     <div className="space-y-6">
       <div className="overflow-x-auto bg-card">
-        <table className="w-full min-w-[600px] border-collapse text-left font-sans text-sm">
+        <table className="w-full min-w-150 border-collapse text-left font-sans text-sm">
           <thead className="border-b border-dashed border-ink/25 bg-paper/60 font-mono text-xs uppercase tracking-wider text-ink-soft">
             <tr>
               <th className="px-4 py-3">Prop</th>
@@ -32,7 +32,7 @@ export function ComponentApiTables({ propsList, eventsList }: ComponentApiTables
       </div>
 
       <div className="overflow-x-auto bg-card">
-        <table className="w-full min-w-[480px] border-collapse text-left font-sans text-sm">
+        <table className="w-full min-w-120 border-collapse text-left font-sans text-sm">
           <thead className="border-b border-dashed border-ink/25 bg-paper/60 font-mono text-xs uppercase tracking-wider text-ink-soft">
             <tr>
               <th className="px-4 py-3">Event</th>

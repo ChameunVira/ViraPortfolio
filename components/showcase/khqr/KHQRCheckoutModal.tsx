@@ -22,7 +22,7 @@ export function KHQRCheckoutModal({ theme, secondsLeft, card }: KHQRCheckoutModa
   return (
     <div
       className={cn(
-        'grid w-full max-w-170 gap-6 rounded-2xl p-5 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-8 sm:p-7',
+        'grid w-full shadow max-w-170 gap-6 rounded-2xl p-5 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-8 sm:p-7',
         isDark ? 'bg-zinc-950 text-zinc-50' : 'bg-white text-zinc-900',
       )}
     >

@@ -1,5 +1,6 @@
 'use client';
 
+import { Ban, CheckCircle2, Clock, XCircle } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { KHQRBrandMark } from './KHQRBrandMark';
 import {
@@ -20,6 +21,27 @@ interface KHQRCardPreviewProps {
   secondsLeft: number;
 }
 
+function StatusIcon({ status }: { status: PaymentStatus }) {
+  switch (status) {
+    case 'pending':
+    case 'processing':
+      return (
+        <span
+          aria-hidden="true"
+          className="h-3 w-3 animate-spin rounded-full border-2 border-sky-200 border-t-sky-500"
+        />
+      );
+    case 'paid':
+      return <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />;
+    case 'expired':
+      return <Clock className="h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />;
+    case 'failed':
+      return <XCircle className="h-3.5 w-3.5 text-rose-600" aria-hidden="true" />;
+    case 'cancelled':
+      return <Ban className="h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />;
+  }
+}
+
 export function KHQRCardPreview({ qrSvg, currency, status, theme, secondsLeft }: KHQRCardPreviewProps) {
   const isDark = theme === 'dark';
   const amount = currency === 'USD' ? 0.1 : 4000;
@@ -35,12 +57,13 @@ export function KHQRCardPreview({ qrSvg, currency, status, theme, secondsLeft }:
           : 'bg-zinc-100 text-zinc-900';
 
   const statusClass = status === 'pending' ? (isDark ? 'text-zinc-300' : 'text-zinc-600') : statusInfo.className;
+  const mutedTextClass = isDark ? 'text-zinc-400' : 'text-zinc-500';
 
   return (
     <div
       style={{ aspectRatio: '20 / 29' }}
       className={cn(
-        'relative flex w-full max-w-[270px] flex-col overflow-hidden rounded-2xl font-sans transition-colors',
+        'relative flex w-full max-w-67.5 flex-col overflow-hidden rounded-2xl font-sans shadow transition-colors',
         isDark ? 'bg-zinc-900 text-zinc-50' : 'bg-white text-zinc-900',
       )}
     >
@@ -60,24 +83,17 @@ export function KHQRCardPreview({ qrSvg, currency, status, theme, secondsLeft }:
           isDark ? 'border-zinc-700' : 'border-zinc-300',
         )}
       >
-        <span
-          className={cn(
-            'truncate text-[11px] font-semibold uppercase tracking-wide',
-            isDark ? 'text-zinc-400' : 'text-zinc-500',
-          )}
-        >
+        <span className={cn('truncate text-[11px] font-semibold uppercase tracking-wide', mutedTextClass)}>
           CHAMREUN VIRA
         </span>
         <div className="flex items-baseline gap-1.5 tabular-nums">
           <span className="text-xl font-extrabold leading-tight">{formatMoney(amount, currency)}</span>
-          <span className={cn('text-[11px] font-semibold uppercase', isDark ? 'text-zinc-400' : 'text-zinc-500')}>
-            {currency}
-          </span>
+          <span className={cn('text-[11px] font-semibold uppercase', mutedTextClass)}>{currency}</span>
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-1 items-center justify-center px-4 py-3">
-        <div className="relative aspect-square w-full max-w-49 overflow-hidden rounded-lg bg-white p-1.5">
+      <div className="flex min-h-0 flex-1 items-center justify-center px-4 py-3 [container-type:size]">
+        <div className="relative size-[min(100cqw,100cqh,12rem)] shrink-0 overflow-hidden rounded-lg bg-white p-1.5">
           {qrSvg ? (
             <div className="h-full w-full [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: qrSvg }} />
           ) : (
@@ -101,19 +117,10 @@ export function KHQRCardPreview({ qrSvg, currency, status, theme, secondsLeft }:
             statusClass,
           )}
         >
-          {statusInfo.spin && (
-            <span
-              aria-hidden="true"
-              className="h-3 w-3 animate-spin rounded-full border-2 border-sky-200 border-t-sky-500"
-            />
-          )}
+          <StatusIcon status={status} />
           {statusInfo.label}
         </span>
-        <span
-          role="timer"
-          aria-live="polite"
-          className={cn('font-mono text-[11px] font-semibold tabular-nums', isDark ? 'text-zinc-400' : 'text-zinc-500')}
-        >
+        <span role="timer" className={cn('font-mono text-[11px] font-semibold tabular-nums', mutedTextClass)}>
           {formatClock(secondsLeft)}
         </span>
       </div>

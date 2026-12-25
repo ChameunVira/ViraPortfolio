@@ -43,7 +43,7 @@ export function SiteFooter() {
   const { environment, repositoryUrl, shortCommit, commitUrl, shortDeploymentId } = getBuildInfo();
 
   return (
-    <footer className="border-t border-ink bg-paper">
+    <footer className="shadow bg-paper">
       <div className="page-container flex flex-col gap-1 py-6 font-mono text-mono-tag text-ink-soft sm:flex-row sm:justify-between">
         <p>
           © {new Date().getFullYear()} {profile.name}
