@@ -18,11 +18,7 @@ export function BlogCard({ post }: BlogCardProps) {
       <div>
         <div className="relative">
           <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-1" />
-          <Link
-            href={`/blog/${post.slug}`}
-            scroll={true}
-            // className="inline-flex shrink-0 items-center gap-1.5 border border-ink bg-ink px-3 py-1.5 font-mono text-mono-tag text-paper shadow-sm transition-transform hover:-translate-y-0.5"
-          >
+          <Link href={`/blog/${post.slug}`} scroll={true}>
             <div className="relative aspect-video overflow-hidden bg-paper shadow-sm">
               <Image
                 src={post.cover}
