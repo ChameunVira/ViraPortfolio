@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Annotation } from '@/components/ui/Annotation';
+import { ChevronRight } from 'lucide-react';
 
 export default function NotFound() {
   return (
@@ -11,9 +12,9 @@ export default function NotFound() {
       </p>
       <Link
         href="/#projects"
-        className="mt-6 inline-flex border border-ink bg-ink px-5 py-2.5 font-mono text-mono-tag text-paper shadow-crisp-sm"
+        className="group mt-6 inline-flex border border-ink bg-ink px-5 py-2.5 font-mono text-mono-tag text-paper"
       >
-        Back to projects →
+        Back to projects <ChevronRight className="group-hover:translate-x-2" />
       </Link>
     </section>
   );

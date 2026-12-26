@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
   title: {
-    default: 'Chamreun Vira - Software Developer Portfolio',
+    default: 'Chamreun Vira - Software Developer',
     template: '%s | Chamreun Vira',
   },
   applicationName: SITE_NAME,

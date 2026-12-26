@@ -1,10 +1,10 @@
 export const keywords = [
   'Vira Dev',
+  'Vira Developer',
   'Vira Khmer Dev',
   'Chamreun Vira',
   'Vira Chamreun',
   'Chamreun vira',
-  'Vira Dev',
   'Vira Fontend Developer',
   'Vira Backend Developer',
   'Chamreun Vira Dev',
@@ -19,4 +19,8 @@ export const keywords = [
   'វីរ៉ា អ្ននកអភិវឌ្ឍន៍កម្មវិធី',
   'អ្ចំរើន វីរ៉ា អ្នកអភិវឌ្ឍន៍ Backend',
   'ចំរើន វីរ៉ា អ្នកសរសេរកម្មវិធីនៅកម្ពុជា',
+  'Chamreun Vira Open Source',
+  'Khmer Portfolio',
+  'Creative Portfolio',
+  'Developer Portfolio',
 ];
