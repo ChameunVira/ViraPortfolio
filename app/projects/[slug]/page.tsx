@@ -80,7 +80,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </Annotation>
       </figure>
 
-      <div className="grid gap-12 lg:grid-cols-[3fr_2fr]">
+      <div className="grid gap-12 lg:grid-cols-[3.5fr_1.5fr]">
         <section aria-labelledby="idea-title">
           <h2 id="idea-title" className="font-hand text-hand-heading text-ink">
             // The idea
@@ -104,7 +104,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </section>
 
         <aside aria-labelledby="built-with-title" className="self-start">
-          <div className="bg-card p-4">
+          <div className="bg-card p-2">
             <h2 id="built-with-title" className="font-hand text-hand-note text-ink">
               Built with
             </h2>

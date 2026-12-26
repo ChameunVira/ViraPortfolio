@@ -30,6 +30,7 @@ export const projects: Project[] = [
       { src: '/projects/v-pos-sale-transaction.jpg', caption: 'Sales and transactions' },
     ],
   },
+
   {
     slug: 'est4re',
     index: 2,
@@ -51,7 +52,7 @@ export const projects: Project[] = [
       'Administrators manage products, categories, customers, inventory, and orders.',
       'The system processes orders, updates stock, and generates invoices.',
     ],
-    techStackIds: ['laravel', 'php', 'postgresql', 'sanctum', 'next-js', 'typescript', 'tailwind', 'khqr'],
+    techStackIds: ['next-js', 'laravel', 'tailwind', 'postgresql', 'typescript'],
     accentColor: '#e1232e',
     heroVariant: 'storefront',
     gallery: [
@@ -61,6 +62,7 @@ export const projects: Project[] = [
       { src: '/projects/estore-order-management.jpg', caption: 'Order management' },
     ],
   },
+
   {
     slug: 'vst4re',
     index: 3,
@@ -81,7 +83,7 @@ export const projects: Project[] = [
       'Payment webhooks verify transactions and automatically update order status.',
       'Administrators manage products, banners, inventory, and customer orders.',
     ],
-    techStackIds: ['spring-boot', 'java', 'mongodb', 'khqr', 'jwt', 'next-js', 'typescript', 'tailwind'],
+    techStackIds: ['next-js', 'mongodb', 'tailwind', 'spring-boot', 'typescript'],
     accentColor: '#e1232e',
     heroVariant: 'storefront',
     gallery: [
@@ -91,6 +93,7 @@ export const projects: Project[] = [
       { src: '/projects/estore-shipping-mobile.jpg', caption: 'Shipping on mobile' },
     ],
   },
+
   {
     slug: 'journal',
     index: 4,
@@ -111,7 +114,7 @@ export const projects: Project[] = [
       'Administrators manage users, roles, categories, and journal issues.',
       'Readers browse published issues and explore academic articles in Khmer and English.',
     ],
-    techStackIds: ['next-js', 'typescript', 'redux-toolkit', 'tailwind', 'express', 'mongodb', 'i18n'],
+    techStackIds: ['next-js', 'express', 'tailwind', 'typescript', 'mongodb'],
     accentColor: '#1c1b19',
     heroVariant: 'journal',
     gallery: [
@@ -120,6 +123,7 @@ export const projects: Project[] = [
       { src: '/projects/journal-03.jpg', caption: 'Reading on mobile' },
     ],
   },
+
   {
     slug: 'khmer-social',
     index: 5,
@@ -145,11 +149,12 @@ export const projects: Project[] = [
     accentColor: '#149eca',
     heroVariant: 'feed',
     gallery: [
-      { src: '/projects/social-01.jpg', caption: 'Posts feed' },
-      { src: '/projects/social-03.jpg', caption: 'Friend requests' },
-      { src: '/projects/social-04.jpg', caption: 'Mobile feed' },
+      { src: '/projects/social-post-feed.jpg', caption: 'Posts feed' },
+      { src: '/projects/social-friend-requests.jpg', caption: 'Friend requests' },
+      { src: '/projects/social-profile.jpg', caption: 'Profile' },
     ],
   },
+
   {
     slug: 'bacii',
     index: 6,
@@ -184,27 +189,36 @@ export const projects: Project[] = [
 
 export const projectFilters: ProjectFilter[] = [
   { id: 'all', label: 'All' },
+
   {
     id: 'laravel',
     label: 'Laravel',
     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg',
   },
+
   {
     id: 'express',
     label: 'Express.js',
     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
   },
+
   {
     id: 'spring-boot',
     label: 'Spring Boot',
     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg',
   },
+
   {
     id: 'next-js',
     label: 'Next.js',
     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg',
   },
-  { id: 'react', label: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
+
+  {
+    id: 'react',
+    label: 'React.js',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
+  },
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {
