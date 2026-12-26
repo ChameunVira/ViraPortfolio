@@ -59,7 +59,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             className="inline-flex items-center gap-1.5 bg-ink px-3 py-1.5 font-mono text-mono-tag text-paper transition-transform hover:-translate-y-0.5"
           >
             details
-            <ChevronRight size={16} aria-hidden="true" />
+            <ChevronRight size={16} aria-hidden="true" className="hover:translate-x-2" />
           </Link>
 
           {hasExternalLinks ? (

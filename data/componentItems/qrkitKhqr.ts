@@ -31,8 +31,8 @@ export const qrkitKhqrComponent: PortfolioComponentItem = {
   },
   snippets: [
     {
-      id: 'react',
-      label: 'React / Next.js',
+      id: 'next',
+      label: 'Next.js',
       filename: 'CheckoutModal.tsx',
       code: `import '@qrkit/styles';
 import { QRPaymentCheckout } from '@qrkit/react';
@@ -81,8 +81,8 @@ defineProps<{
 </template>`,
     },
     {
-      id: 'core',
-      label: 'Core Only',
+      id: 'ts',
+      label: 'TS',
       filename: 'qr-utils.ts',
       code: `import { generateQRSvg, formatAmount, calculateRemaining, formatRemaining } from '@qrkit/core';
 

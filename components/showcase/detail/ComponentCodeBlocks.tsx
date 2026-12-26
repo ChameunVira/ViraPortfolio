@@ -4,9 +4,9 @@ import type { PortfolioComponentItem } from '@/data/componentTypes';
 import { TabbedCodeCard } from '../shared/TabbedCodeCard';
 
 const FRAMEWORK_ICONS: Record<string, ReactNode> = {
-  react: (
+  next: (
     <img
-      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg"
       alt=""
       aria-hidden="true"
       className="h-3.5 w-3.5 object-contain"
@@ -20,7 +20,7 @@ const FRAMEWORK_ICONS: Record<string, ReactNode> = {
       className="h-3.5 w-3.5 object-contain"
     />
   ),
-  core: (
+  ts: (
     <img
       src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"
       alt=""

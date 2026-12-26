@@ -86,9 +86,9 @@ export default async function ComponentDetailPage({ params }: ComponentDetailPag
           <InstallCodeCard commands={item.installCommands} />
           {isKhqr ? (
             <p className="font-sans text-sm text-ink-soft">
-              Using Vue 3? Swap <code className={INLINE_CODE_CLASS}>@qrkit/react</code> for{' '}
-              <code className={INLINE_CODE_CLASS}>@qrkit/vue</code>. For the logic alone, install{' '}
-              <code className={INLINE_CODE_CLASS}>@qrkit/core</code>.
+              Using Vue 3? Swap <code className={INLINE_CODE_CLASS}>@chamreun_vira/react</code> for{' '}
+              <code className={INLINE_CODE_CLASS}>@chamreun_vira/vue</code>. For the logic alone, install{' '}
+              <code className={INLINE_CODE_CLASS}>@chamreun_vira/core</code>.
             </p>
           ) : (
             !isReady && <p className="font-sans text-sm text-ink-soft">Not published yet. The API may still change.</p>

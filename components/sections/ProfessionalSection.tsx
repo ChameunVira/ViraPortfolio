@@ -30,8 +30,24 @@ export function ProfessionalSection() {
               >
                 <GraduationCap aria-hidden="true" className={INLINE_ICON_CLASS} />
                 Royal University of Phnom Penh
-              </a>{' '}
-              and a <span className="font-semibold text-ink">full-stack developer</span>.
+              </a>
+              , passionate about <span className="font-semibold text-ink">Software Engineering</span> and building
+              practical digital solutions. I’m an aspiring{' '}
+              <span className="font-semibold text-ink">
+                Full
+                <span className="px-2">
+                  <Image
+                    src="/icons/stack-icon.png"
+                    alt=""
+                    width={20}
+                    height={20}
+                    aria-hidden="true"
+                    className={INLINE_ICON_CLASS}
+                  />
+                </span>
+                Developer
+              </span>
+              .
             </p>
 
             <p>
