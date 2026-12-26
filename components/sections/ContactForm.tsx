@@ -139,7 +139,7 @@ export function ContactForm() {
 
           <div>
             <label htmlFor="contact-message" className={labelClassName}>
-              MESSAGE *
+              MESSAGE <span className="text-rose-500 font-semibold">*</span>
             </label>
             <textarea
               id="contact-message"

@@ -68,7 +68,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
       <header className="mt-8">
         <BlogTagList tags={post.tags} variant="detail" ariaLabel="Tags" />
 
-        <h1 className="font-sans text-title text-ink">{post.title}</h1>
+        <h1 className="font-hand text-title text-ink">{post.title}</h1>
         <p className="mt-3 max-w-2xl font-sans text-body text-ink-soft">{post.excerpt}</p>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-5 font-mono text-mono-tag text-ink-soft">
